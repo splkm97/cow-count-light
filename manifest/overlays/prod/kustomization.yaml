@@ -17,3 +17,9 @@ commonLabels:
 
 resources:
   - ingress.yaml
+
+patches:
+  - path: frontend-env-patch.yaml
+    target:
+      kind: Deployment
+      name: cow-count-frontend

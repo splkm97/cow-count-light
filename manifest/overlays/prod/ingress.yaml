@@ -4,12 +4,14 @@ metadata:
   name: cow-count-ingress
   namespace: cow-count
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
 spec:
   ingressClassName: nginx
   rules:
-  - host: cow-count.example.com
+  # Frontend
+  - host: cow-count.kalee-dc.click
     http:
       paths:
       - path: /
@@ -19,7 +21,11 @@ spec:
             name: cow-count-frontend
             port:
               number: 80
-      - path: /api
+  # Backend API
+  - host: api.cow-count.kalee-dc.click
+    http:
+      paths:
+      - path: /
         pathType: Prefix
         backend:
           service:
@@ -28,5 +34,6 @@ spec:
               number: 8081
   tls:
   - hosts:
-    - cow-count.example.com
+    - cow-count.kalee-dc.click
+    - api.cow-count.kalee-dc.click
     secretName: cow-count-tls

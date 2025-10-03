@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cow-count-frontend
+spec:
+  template:
+    spec:
+      containers:
+      - name: frontend
+        env:
+        - name: REACT_APP_BACKEND_URL
+          value: "http://api.cow-count.kalee-dc.click/api"
