@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-// 네트워크 접근을 위해 현재 호스트 사용
-const API_BASE_URL = `http://${window.location.hostname}:8081/api`;
+// 환경변수에서 백엔드 URL 가져오기
+// REACT_APP_BACKEND_URL이 설정되지 않으면 기본값 사용
+const API_BASE_URL = process.env.REACT_APP_BACKEND_URL || `http://${window.location.hostname}:8081/api`;
 
 export const getCowCount = async () => {
   const response = await axios.get(`${API_BASE_URL}/count`);

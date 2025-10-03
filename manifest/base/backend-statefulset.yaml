@@ -21,8 +21,8 @@ spec:
     spec:
       containers:
       - name: backend
-        image: cow-count-backend:latest
-        imagePullPolicy: IfNotPresent
+        image: docker.io/kalee42/cow-count-light-be:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8081
           name: http
