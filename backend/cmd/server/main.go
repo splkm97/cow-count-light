@@ -15,12 +15,14 @@ func main() {
 	router.HandleFunc("/api/count", handlers.GetCount).Methods("GET")
 	router.HandleFunc("/api/count/increase", handlers.IncreaseCount).Methods("POST")
 	router.HandleFunc("/api/count/decrease", handlers.DecreaseCount).Methods("POST")
+	router.HandleFunc("/api/count/increase-bulk", handlers.IncreaseBulk).Methods("POST")
+	router.HandleFunc("/api/count/decrease-bulk", handlers.DecreaseBulk).Methods("POST")
 
 	// CORS middleware
 	router.Use(corsMiddleware)
 
-	log.Println("Server starting on :8080")
-	log.Fatal(http.ListenAndServe(":8080", router))
+	log.Println("Server starting on 0.0.0.0:8081")
+	log.Fatal(http.ListenAndServe("0.0.0.0:8081", router))
 }
 
 func corsMiddleware(next http.Handler) http.Handler {

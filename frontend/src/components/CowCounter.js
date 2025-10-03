@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getCowCount, increaseCowCount, decreaseCowCount } from '../services/api';
+import { getCowCount, increaseCowCount, decreaseCowCount, increaseCowCountBulk, decreaseCowCountBulk } from '../services/api';
 import './CowCounter.css';
 
 function CowCounter() {
@@ -45,6 +45,28 @@ function CowCounter() {
     }
   };
 
+  const handleIncreaseBulk = async () => {
+    try {
+      const data = await increaseCowCountBulk();
+      setCount(data.count);
+      setMessage('소 개체수가 10마리 증가했습니다! 🐄🐄');
+      setTimeout(() => setMessage(''), 2000);
+    } catch (error) {
+      setMessage('증가에 실패했습니다');
+    }
+  };
+
+  const handleDecreaseBulk = async () => {
+    try {
+      const data = await decreaseCowCountBulk();
+      setCount(data.count);
+      setMessage('소 개체수가 10마리 감소했습니다');
+      setTimeout(() => setMessage(''), 2000);
+    } catch (error) {
+      setMessage('감소에 실패했습니다');
+    }
+  };
+
   if (loading) {
     return <div className="loading">로딩 중...</div>;
   }
@@ -59,10 +81,19 @@ function CowCounter() {
 
       <div className="button-group">
         <button onClick={handleIncrease} className="btn btn-increase">
-          + 증가
+          +1 증가
         </button>
+        <button onClick={handleIncreaseBulk} className="btn btn-increase-bulk">
+          +10 증가
+        </button>
+      </div>
+
+      <div className="button-group">
         <button onClick={handleDecrease} className="btn btn-decrease">
-          - 감소
+          -1 감소
+        </button>
+        <button onClick={handleDecreaseBulk} className="btn btn-decrease-bulk">
+          -10 감소
         </button>
       </div>
 

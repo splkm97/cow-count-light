@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cow-count-backend
+  namespace: cow-count
+  labels:
+    app: cow-count-backend
+    tier: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cow-count-backend
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: cow-count-backend
+        tier: backend
+    spec:
+      containers:
+      - name: backend
+        image: cow-count-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+          name: http
+          protocol: TCP
+        env:
+        - name: PORT
+          value: "8081"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /api/count
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/count
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 5

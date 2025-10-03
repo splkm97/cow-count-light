@@ -1,6 +1,7 @@
 # Backend (Go)
 backend/server
 backend/cmd/server/server
+backend/data/
 *.exe
 *.exe~
 *.dll

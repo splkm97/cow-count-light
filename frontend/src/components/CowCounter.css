@@ -34,7 +34,7 @@
   display: flex;
   gap: 1rem;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 1rem;
 }
 
 .btn {
@@ -64,6 +64,26 @@
 
 .btn-decrease:hover {
   background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+.btn-increase-bulk {
+  background-color: #16a085;
+  color: white;
+}
+
+.btn-increase-bulk:hover {
+  background-color: #138d75;
+  transform: translateY(-2px);
+}
+
+.btn-decrease-bulk {
+  background-color: #c0392b;
+  color: white;
+}
+
+.btn-decrease-bulk:hover {
+  background-color: #a93226;
   transform: translateY(-2px);
 }
 
