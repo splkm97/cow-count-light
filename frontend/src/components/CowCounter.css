@@ -1,0 +1,82 @@
+.cow-counter {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.count-display {
+  margin-bottom: 2rem;
+}
+
+.count-display h2 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.count-number {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #27ae60;
+  margin: 1rem 0;
+}
+
+.count-label {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-increase {
+  background-color: #27ae60;
+  color: white;
+}
+
+.btn-increase:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+}
+
+.btn-decrease {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-decrease:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+.message {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.loading {
+  font-size: 1.5rem;
+  color: #7f8c8d;
+}
